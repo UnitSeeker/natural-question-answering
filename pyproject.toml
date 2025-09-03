@@ -1,0 +1,119 @@
+[tool.poetry]
+name = "transformers-testing"
+version = "2.3.0"
+description = "State-of-the-art Natural Language Processing for TensorFlow 2.0 and PyTorch"
+authors = ["Thomas Wolf <thomas@huggingface.co>"]
+license = "Apache"
+readme = "README.md"
+homepage = "https://github.com/huggingface/transformers"
+repository = "https://github.com/huggingface/transformers"
+keywords = ["NLP", "deep learning", "transformer", "pytorch", "tensorflow", "BERT", "GPT", "GPT-2", "google", "openai", "CMU"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.5",
+    "Programming Language :: Python :: 3.6",
+    "Programming Language :: Python :: 3.7",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[tool.poetry.dependencies]
+python = "^3.7"
+numpy = "*"
+tokenizers = "^0.15.0"
+boto3 = "*"
+filelock = "*"
+requests = "*"
+tqdm = "*"
+regex = "!=2019.12.17"
+sentencepiece = "*"
+sacremoses = "*"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.0.0"
+pytest-cov = "^4.0.0"
+pytest-mock = "^3.0.0"
+tensorboardX = "*"
+tensorboard = "*"
+scikit-learn = "*"
+seqeval = "*"
+
+[tool.poetry.group.extras.dependencies]
+mecab-python3 = "*"
+tensorflow = "*"
+torch = "*"
+pydantic = "*"
+uvicorn = "*"
+fastapi = "*"
+black = "*"
+isort = "*"
+flake8 = "*"
+recommonmark = "*"
+sphinx = "*"
+sphinx-markdown-tables = "*"
+sphinx-rtd-theme = "*"
+
+# Poetry scripts for running tests
+[tool.poetry.scripts]
+# Note: Use 'poetry run pytest' directly instead of these scripts for better compatibility
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=src",
+    "--cov=.",
+    "--cov-report=term-missing:skip-covered",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80",
+]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Slow running tests",
+]
+
+[tool.coverage.run]
+source = ["src", "."]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*_test.py",
+    "*/conftest.py",
+    "*/setup.py",
+    "*/venv/*",
+    "*/.venv/*",
+    "*/node_modules/*",
+    "*/.git/*",
+    "*/__pycache__/*",
+    "*/build/*",
+    "*/dist/*",
+    "*/htmlcov/*",
+    "*/.pytest_cache/*",
+    "*/.coverage",
+    "*/coverage.xml",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 80
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
